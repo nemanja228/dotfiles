@@ -17,7 +17,7 @@
       "PowerShell(git push * --force*)"
     ]
   },
-  "model": "fable",
+  "model": "opus",
   "hooks": {
     "Notification": [
       {
@@ -58,7 +58,7 @@
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5": {
-      "effortLevel": "xhigh"
+      "effortLevel": "high"
     },
     "claude-fable-5": {
       "effortLevel": "high"
@@ -67,7 +67,7 @@
       "effortLevel": "high"
     },
     "claude-fable-5-1": {
-      "effortLevel": "xhigh"
+      "effortLevel": "high"
     },
     "claude-opus-5-5": {
       "effortLevel": "high",
@@ -77,7 +77,7 @@
       "effortLevel": "high"
     },
     "claude-fable-5-2": {
-      "effortLevel": "xhigh",
+      "effortLevel": "high",
       "autoCompactWindow": 500000
     }
   },
