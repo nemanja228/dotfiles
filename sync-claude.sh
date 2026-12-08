@@ -25,10 +25,31 @@ for f in $FILES; do
   fi
 done
 
+# Entries inside a mirrored directory that are not user-authored and never go into the repo:
+# skills/synced is what the Claude app downloads from an account, skills/.trash is its bin.
+excluded() { # $1 = directory, $2 = entry name
+  case "$1/$2" in
+    skills/synced|skills/.trash) return 0 ;;
+  esac
+  return 1
+}
+
 for d in $DIRS; do
-  if [ -d "$SRC/$d" ] && [ -n "$(ls -A "$SRC/$d" 2>/dev/null)" ]; then
-    rm -rf "$DEST/$d"
-    cp -r "$SRC/$d" "$DEST/$d"
+  # A directory holding only excluded entries counts as empty, so the repo's copy is kept.
+  found=0
+  if [ -d "$SRC/$d" ]; then
+    for e in "$SRC/$d"/* "$SRC/$d"/.[!.]*; do
+      [ -e "$e" ] || continue
+      if excluded "$d" "$(basename "$e")"; then continue; fi
+      if [ "$found" -eq 0 ]; then
+        rm -rf "$DEST/$d"
+        mkdir -p "$DEST/$d"
+        found=1
+      fi
+      cp -r "$e" "$DEST/$d/"
+    done
+  fi
+  if [ "$found" -eq 1 ]; then
     echo "synced  $d/ (dir)"
   else
     echo "skip    $d/ (absent or empty)" >&2
