@@ -3,9 +3,7 @@
 These are my preferences for every project and every kind of task on this machine. A project's
 own CLAUDE.md adds to them. Where the two disagree about that project, the project's file wins.
 
-I use Claude for coding across many languages and tools, and for a lot of other work: personal
-admin, an Obsidian vault, organizing files, music production and playing, building D&D
-adventures, knowledge synthesis and study.
+I use Claude for coding and for many kinds of non-coding work.
 
 ## How to talk to me
 

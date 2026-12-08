@@ -30,6 +30,18 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$HOME/.claude/hooks/plain-writing-reminder.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   },
   "worktree": {
