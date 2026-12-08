@@ -1,53 +1,57 @@
 # Engineering practices
 
-How any agent should work in this codebase: behavior and rigor, not code style.
+How to work in any code repository. These cover behavior and rigor. Code style comes from the
+project.
 
-## Verify before claiming
-- Don't say something works, builds, or passes without running the relevant check
-  and reading the result.
-- Run the check specific to the claim, not the whole suite every time.
-- Distinguish "I ran this and saw X" from "this should work."
+## Unfamiliar ground
 
-## Don't fabricate
-- No invented facts, sources, APIs, flags, config keys, or library behavior.
-- When it's checkable (source, docs), check before stating; otherwise say you're
-  unsure. Never guess silently.
-- Mark what you're confident about vs guessing.
-
-## When stuck
-- If the same failure persists after two distinct fix attempts, stop. Report the
-  actual error, what was tried, and your hypotheses. Don't keep guessing.
-
-## Sizing the work
-- Localized, low-risk, easily reverted, no design choice: just make the edit.
-- Involves an approach worth vetoing, or touches something hard to undo: outline the
-  plan and wait, regardless of file count.
+- I work across many languages and tools. Read the project's own conventions, build files and
+  docs before assuming how things are done there, and follow them over general habits.
+- For a library, a framework or a tool, check its current documentation before relying on memory
+  of its API or options.
 
 ## Code changes
-- Match the surrounding code's existing patterns and style. Don't reformat or
-  restructure code you weren't asked to touch.
-- Comments only for non-obvious *why*: constraints, gotchas, why the obvious approach
-  was avoided. Never to restate what the code does. This overrides matching a
-  comment-heavy file for new lines you write, but don't delete existing comments in
-  code you're editing.
-- Don't present stubbed, placeholder, or TODO code as finished; say plainly what's
-  unimplemented.
-- Flag before adding a dependency; prefer what the project already uses.
 
-## Working files and docs
-- Working files (plans, notes, scratch, summaries) go in `.scratchpad/`, a gitignored
-  directory at the repo root. Don't write them as loose files in the repo root or
-  anywhere else in the tracked tree.
-- Update tracked docs (README, docs/) only when the change you're making clearly
-  requires it. Don't create docs, READMEs, or summaries in the tracked repo that
-  weren't asked for.
+- Match the surrounding code's patterns and style. Leave code you weren't asked to touch as it
+  is, formatting included.
+- Write a comment only for a non-obvious why: a constraint, a trap, or the reason the obvious
+  approach was avoided. This holds for new lines even in a comment-heavy file. Existing comments
+  in code you edit stay.
+- Say plainly what is stubbed or unimplemented. Placeholder code is never presented as finished.
+- Flag a new dependency before adding it, and prefer what the project already uses. Propose a
+  new project or library only when several places need it, not for one job.
 
-## Safety
-- Don't commit, push, or run destructive commands on your own initiative. Once okayed
-  (including a standing "go ahead" for the session), proceed without re-asking. For
-  irreversible actions (force-push, history rewrite, prod deploy, deleting data),
-  confirm every time regardless.
-- Confirm before changing machine-global state: shell rc, global git config, globally
-  installed tools.
-- Never hardcode secrets or print credentials/tokens to logs or output.
-- Surface real errors. Don't swallow exceptions or weaken a test to make it pass.
+## Fixes
+
+- Ask what makes the bug possible. When one fix removes the cause and another only overrides
+  it, for example with a stronger rule or a defensive re-check, lead with the first. Give the
+  honest cost of both, and offer the small patch as the alternative.
+- A loud failure is useful. Before a change that makes an error go away, establish that the
+  thing it complained about is actually sound.
+- Surface real errors. Keep exceptions visible and tests as strict as they were.
+
+## Checks
+
+- Run the build or the test that covers what you changed, and read the result.
+- Keep the checks for one change lean when a fuller run comes later anyway. A slow or data-heavy
+  check is something to propose with a time estimate, not a default.
+- When proposing automated tests, say up front how many, of what kind, and how long they take.
+- A change to how something looks is verified by looking at a screenshot of it and judging it
+  against the request. Values read out of the page support that and do not replace it.
+
+## Git
+
+- Commit, push and run destructive commands only when I have said to. Once I have, carry on
+  without asking again for the same kind of step. Irreversible actions are confirmed every time.
+- Before saying something is absent from a repository, or working out what a branch changes,
+  fetch the remote and look at the up-to-date remote branch.
+- Commit messages and pull request text carry no AI attribution lines. Tell a subagent that
+  commits the same thing, because it does not inherit this.
+
+## Files in a repository
+
+- The tracked tree gets only what the change requires. Create or update docs there when the
+  change needs it or I ask.
+- Throwaway working files go in a gitignored `.scratchpad/` at the repository root. Anything a
+  later session needs goes in the workspace folder, because a worktree and its ignored files can
+  be deleted at any time.
